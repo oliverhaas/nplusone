@@ -3,7 +3,7 @@
 import sqlalchemy as sa
 
 
-class Bunch(object):
+class Bunch:
 
     def __init__(self, **kwargs):
         self.__dict__.update(kwargs)

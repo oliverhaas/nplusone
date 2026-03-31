@@ -5,7 +5,7 @@ import logging
 from nplusone.core import exceptions
 
 
-class Notifier(object):
+class Notifier:
 
     CONFIG_KEY = None
     ENABLED_DEFAULT = False

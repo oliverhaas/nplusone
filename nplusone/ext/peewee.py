@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from __future__ import absolute_import
-
 from peewee import BaseQuery
 from peewee import SelectQuery
 from peewee import ForeignKeyAccessor
