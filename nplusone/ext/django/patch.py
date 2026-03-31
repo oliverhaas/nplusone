@@ -6,26 +6,17 @@ import functools
 import importlib
 import threading
 
-import django
 from django.db.models import query
 from django.db.models import Model
 
 from nplusone.core import signals
 
-if django.VERSION >= (1, 9):  # pragma: no cover
-    from django.db.models.fields.related_descriptors import (
-        ReverseOneToOneDescriptor,
-        ForwardManyToOneDescriptor,
-        create_reverse_many_to_one_manager,
-        create_forward_many_to_many_manager,
-    )
-else:  # pragma: no cover
-    from django.db.models.fields.related import (
-        SingleRelatedObjectDescriptor as ReverseOneToOneDescriptor,
-        ReverseSingleRelatedObjectDescriptor as ForwardManyToOneDescriptor,
-        create_foreign_related_manager as create_reverse_many_to_one_manager,
-        create_many_related_manager as create_forward_many_to_many_manager,
-    )
+from django.db.models.fields.related_descriptors import (
+    ReverseOneToOneDescriptor,
+    ForwardManyToOneDescriptor,
+    create_reverse_many_to_one_manager,
+    create_forward_many_to_many_manager,
+)
 
 
 def get_worker():

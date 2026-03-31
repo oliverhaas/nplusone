@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 
-import six
 import fnmatch
 from collections import defaultdict
 
 from nplusone.core import signals
 
 
-class Rule(object):
+class Rule:
 
     def __init__(self, label=None, model=None, field=None):
         self.label = label
@@ -25,13 +24,13 @@ class Rule(object):
     def match_model(self, model):
         return (
             self.model is model or (
-                isinstance(self.model, six.string_types) and
+                isinstance(self.model, str) and
                 fnmatch.fnmatch(model.__name__, self.model)
             )
         )
 
 
-class Message(object):
+class Message:
 
     label = ''
     formatter = ''
@@ -65,7 +64,7 @@ class EagerLoadMessage(Message):
     formatter = 'Potential unnecessary eager load detected on `{model}.{field}`'
 
 
-class Listener(object):
+class Listener:
 
     def __init__(self, parent):
         self.parent = parent
@@ -129,7 +128,7 @@ class EagerListener(Listener):
             self.parent.notify(message)
 
 
-class EagerTracker(object):
+class EagerTracker:
     """Data structure for tracking eager-loaded and subsequently touched
     related rows. Eager-loaded rows are stored in a dict mapping associations
     to nested dicts mapping query keys to instances.

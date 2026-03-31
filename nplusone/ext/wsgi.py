@@ -3,7 +3,7 @@
 from nplusone.core import profiler
 
 
-class NPlusOneMiddleware(object):
+class NPlusOneMiddleware:
 
     def __init__(self, app, whitelist=None):
         self.app = app

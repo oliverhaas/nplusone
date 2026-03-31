@@ -14,8 +14,6 @@ https://docs.djangoproject.com/en/1.8/ref/settings/
 import os
 import logging
 
-import django
-
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -54,10 +52,7 @@ _middleware_classes = (
     'nplusone.ext.django.NPlusOneMiddleware',
 )
 
-if django.VERSION >= (1, 10):
-    MIDDLEWARE = _middleware_classes
-else:
-    MIDDLEWARE_CLASSES = _middleware_classes
+MIDDLEWARE = _middleware_classes
 
 ROOT_URLCONF = 'testapp.urls'
 
@@ -99,8 +94,6 @@ LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
-
-USE_L10N = True
 
 USE_TZ = True
 

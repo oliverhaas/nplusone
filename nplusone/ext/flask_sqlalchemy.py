@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import six
-
 from flask import g
 from flask import request
 
@@ -23,7 +21,7 @@ def setup_state():
 setup_state()
 
 
-class NPlusOne(object):
+class NPlusOne:
     def __init__(self, app=None):
         self.app = app
         if app is not None:
@@ -41,13 +39,13 @@ class NPlusOne(object):
         def connect():
             self.load_config(app)
             g.listeners = getattr(g, 'listeners', {})
-            for name, listener_type in six.iteritems(listeners.listeners):
+            for name, listener_type in listeners.listeners.items():
                 g.listeners[name] = listener_type(self)
                 g.listeners[name].setup()
 
         @app.after_request
         def disconnect(response):
-            for name in six.iterkeys(listeners.listeners):
+            for name in listeners.listeners.keys():
                 listener = g.listeners.pop(name, None)
                 if listener:
                     listener.teardown()
