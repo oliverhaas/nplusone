@@ -282,6 +282,33 @@ class TestIntegration:
 
 
 @pytest.mark.django_db
+class TestPrefetchRelatedObjects:
+    """Test that prefetch_related_objects called per-instance is detected as
+    n+1, while calling it once for all instances is not."""
+
+    def test_prefetch_related_objects_per_instance_is_n_plus_one(
+        self, objects, lazy_listener,
+    ):
+        """Calling prefetch_related_objects([obj], 'field') in a loop is an
+        n+1 pattern and should be detected."""
+        from django.db.models import prefetch_related_objects
+        users = list(models.User.objects.all())
+        for user in users:
+            prefetch_related_objects([user], 'addresses')
+        assert lazy_listener.parent.notify.called
+
+    def test_prefetch_related_objects_bulk_is_not_n_plus_one(
+        self, objects, lazy_listener,
+    ):
+        """Calling prefetch_related_objects(all_objects, 'field') once is
+        proper bulk prefetching and should NOT be detected."""
+        from django.db.models import prefetch_related_objects
+        users = list(models.User.objects.all())
+        prefetch_related_objects(users, 'addresses')
+        assert not lazy_listener.parent.notify.called
+
+
+@pytest.mark.django_db
 def test_values(objects, lazy_listener):
     list(models.User.objects.values('id'))
 
