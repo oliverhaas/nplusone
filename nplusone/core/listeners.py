@@ -83,6 +83,9 @@ class LazyListener(Listener):
         signals.load.connect(self.handle_load, sender=signals.get_worker())
         signals.ignore_load.connect(self.handle_ignore, sender=signals.get_worker())
         signals.lazy_load.connect(self.handle_lazy, sender=signals.get_worker())
+        signals.eager_load.connect(
+            self.handle_eager_single, sender=signals.get_worker(),
+        )
 
     def handle_load(self, caller, args=None, kwargs=None, context=None, ret=None,
                     parser=None):
@@ -100,6 +103,19 @@ class LazyListener(Listener):
         if instance in self.loaded and instance not in self.ignore:
             message = LazyLoadMessage(model, field)
             self.parent.notify(message)
+
+    def handle_eager_single(self, caller, args=None, kwargs=None,
+                            context=None, ret=None, parser=None):
+        """Detect n+1 queries from per-instance prefetch_related_objects()
+        calls. When prefetch_one_level is called with a single instance that
+        was previously bulk-loaded, it indicates an n+1 pattern.
+        """
+        model, field, keys, _ = parser(args, kwargs, context)
+        if len(keys) == 1:
+            instance = keys[0]
+            if instance in self.loaded and instance not in self.ignore:
+                message = LazyLoadMessage(model, field)
+                self.parent.notify(message)
 
 
 class EagerListener(Listener):
